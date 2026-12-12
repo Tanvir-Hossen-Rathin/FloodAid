@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Victim Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="nav">
+    <h2>Victim Dashboard</h2>
+    <div><span id="uName"></span> | <a href="#" onclick="logout()">Logout</a></div>
+</div>
+<div class="container">
+    <div class="grid-2">
+        <!-- SOS Form -->
+        <div class="card">
+            <h3>Submit SOS</h3>
+            <input id="sosLoc" placeholder="Exact location / landmark">
+            <input id="sosPeople" type="number" placeholder="Number of people" value="1">
+            <input id="sosVuln" placeholder="Vulnerable people (children/elderly)">
+            <textarea id="sosDetails" placeholder="Describe the emergency"></textarea>
+            <select id="sosType">
+                <option value="RESCUE">Rescue Needed</option>
+                <option value="MEDICAL">Medical Emergency</option>
+                <option value="RESCUE+MEDICAL">Both</option>
+            </select>
+            <button onclick="submitSOS()" class="btn-danger">SUBMIT SOS</button>
+        </div>
+        <!-- Missing Person Form -->
+        <div class="card">
+            <h3>Report Missing Person</h3>
+            <input id="missName" placeholder="Person's name">
+            <input id="missDesc" placeholder="Description (age, clothes)">
+            <input id="missLast" placeholder="Last seen location">
+            <input id="missContact" placeholder="Your phone number">
+            <button onclick="reportMissing()">Report</button>
+        </div>
+    </div>
+
+    <div class="card">
+        <h3>My Requests</h3>
+        <button onclick="loadMyRequests()">Refresh</button>
+        <div id="myRequests"></div>
+    </div>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/victim.js"></script>
+</body>
+</html>

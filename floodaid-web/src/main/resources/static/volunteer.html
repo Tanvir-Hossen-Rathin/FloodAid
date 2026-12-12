@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Volunteer Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="nav">
+    <h2>Volunteer Dashboard</h2>
+    <div><span id="uName"></span> | <a href="#" onclick="logout()">Logout</a></div>
+</div>
+<div class="container">
+    <div class="card">
+        <h3>Pending Rescue Requests (Highest Priority First)</h3>
+        <button onclick="loadPending()">Refresh</button>
+        <div id="pendingList"></div>
+    </div>
+    <div class="card">
+        <h3>My Assignments</h3>
+        <button onclick="loadAssignments()">Refresh</button>
+        <div id="myAssignments"></div>
+    </div>
+    <div class="card">
+        <h3>Distribute Relief</h3>
+        <div class="grid-2">
+            <input id="distHhId" type="number" placeholder="Household ID">
+            <input id="distItem" placeholder="Item Name (e.g. Dry Food Pack)">
+            <input id="distQty" type="number" placeholder="Quantity">
+        </div>
+        <button onclick="distribute()">Record Distribution</button>
+    </div>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/volunteer.js"></script>
+</body>
+</html>

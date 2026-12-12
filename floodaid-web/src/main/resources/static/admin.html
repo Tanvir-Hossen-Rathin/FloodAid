@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - FloodAid</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="nav">
+    <h2>Admin Dashboard</h2>
+    <div>
+        <span id="uName" style="color: var(--text-secondary);"></span>
+        <span style="margin: 0 10px; color: var(--border-color);">|</span>
+        <a href="#" onclick="logout()">Logout</a>
+    </div>
+</div>
+
+<div class="container">
+    <!-- Top Row: Summary & Broadcast -->
+    <div class="grid-2">
+        <!-- System Summary Card -->
+        <div class="card">
+            <h3>System Summary</h3>
+            <div id="summary" style="margin-top: 1rem; color: var(--text-secondary);">
+                Loading data...
+            </div>
+        </div>
+
+        <!-- Broadcast Alert Card -->
+        <div class="card">
+            <h3>Broadcast Alert</h3>
+            <p style="font-size: 0.9rem; margin-bottom: 1rem;">Send an urgent message to all users or a specific area.</p>
+
+            <!-- Changed to stack vertically for a cleaner look -->
+            <input id="alertArea" placeholder="Area (or type ALL)">
+            <textarea id="alertMsg" placeholder="Type your emergency message here..." rows="3"></textarea>
+
+            <button onclick="broadcast()" class="btn-danger" style="margin-top: 10px;">Send Alert</button>
+        </div>
+
+    <!-- Bottom Row: Pending Approvals -->
+    <div class="card">
+        <h3>Pending Volunteer Approvals</h3>
+        <p style="font-size: 0.9rem; margin-bottom: 1rem;">New volunteers must be approved before they can log in.</p>
+        <div id="pendingVols">
+            <div class="data-item">Loading pending volunteers...</div>
+        </div>
+    </div>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>
